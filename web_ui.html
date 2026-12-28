@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>VIP CONTROL DECK</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d1a'/%3E%3Cpath d='M36 6 14 36h14l-4 22 24-32H34z' fill='%232ee6ff'/%3E%3C/svg%3E"/>
+<style>
+:root{
+  --bg:#04070e;
+  --panel:rgba(13,20,36,.92);
+  --panel2:#0a1120;
+  --line:rgba(255,255,255,.08);
+  --line2:rgba(46,230,255,.25);
+  --txt:#e9f1ff;
+  --mut:#8c9dbb;
+  --cyan:#2ee6ff;
+  --lime:#a3e635;
+  --violet:#a78bfa;
+  --pink:#ff5fa2;
+  --amber:#ffbf4d;
+  --red:#ff6b7a;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  color:var(--txt);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 8% -10%, rgba(46,230,255,.16), transparent 60%),
+    radial-gradient(880px 560px at 100% -8%, rgba(167,139,250,.18), transparent 62%),
+    radial-gradient(760px 600px at 50% 115%, rgba(255,95,162,.10), transparent 60%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(circle at 50% 20%,#000 30%,transparent 82%);
+  -webkit-mask-image:radial-gradient(circle at 50% 20%,#000 30%,transparent 82%);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 16px 46px}
+
+/* HEADER */
+.top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{
+  width:52px;height:52px;border-radius:16px;flex:none;
+  background:linear-gradient(140deg,var(--cyan),var(--violet) 55%,var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:24px;color:#061019;
+  box-shadow:0 10px 34px rgba(46,230,255,.28);
+}
+.brand h1{margin:0;font-size:21px;letter-spacing:.5px}
+.brand h1 span{color:var(--cyan)}
+.brand p{margin:4px 0 0;color:var(--mut);font-size:13px;line-height:1.45}
+
+.status{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line);background:rgba(10,17,32,.75);
+  padding:8px 11px;border-radius:999px;font-size:12px;color:var(--mut);
+  white-space:nowrap;
+}
+.chip b{color:var(--txt);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#48556f;flex:none}
+.dot.on{background:var(--lime);box-shadow:0 0 0 4px rgba(163,230,53,.15)}
+.dot.off{background:var(--red);box-shadow:0 0 0 4px rgba(255,107,122,.12)}
+
+.keybar{
+  display:flex;gap:10px;align-items:center;margin-bottom:16px;
+  border:1px solid rgba(255,191,77,.3);background:rgba(255,191,77,.06);
+  border-radius:14px;padding:12px 14px;
+}
+.keybar.hidden{display:none}
+.keybar input{flex:1;min-width:0}
+.keybar span{font-size:13px;color:var(--amber);white-space:nowrap}
+
+/* GRID + CARDS */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(315px,1fr));align-items:start}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:16px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 18px 40px -30px rgba(0,0,0,.9);
+  min-width:0;
+}
+.grid > *{min-width:0}
+.ch{min-width:0}
+.ch h2{overflow-wrap:anywhere}
+.card.wide{grid-column:span 1}
+.ch{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.ch .cdot{width:9px;height:9px;border-radius:3px;background:var(--cyan);box-shadow:0 0 12px currentColor}
+.ch h2{margin:0;font-size:13.5px;letter-spacing:1.2px;text-transform:uppercase}
+.ch .tag{margin-left:auto;font-size:11px;color:var(--mut);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.c-cyan .cdot{background:var(--cyan);color:var(--cyan)}
+.c-lime .cdot{background:var(--lime);color:var(--lime)}
+.c-violet .cdot{background:var(--violet);color:var(--violet)}
+.c-pink .cdot{background:var(--pink);color:var(--pink)}
+.c-amber .cdot{background:var(--amber);color:var(--amber)}
+
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 6px}
+input,textarea{
+  width:100%;background:var(--panel2);border:1px solid var(--line);
+  color:var(--txt);border-radius:12px;padding:11px 13px;font-size:14px;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+  font-family:inherit;
+}
+input:focus,textarea:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(46,230,255,.09)}
+input::placeholder,textarea::placeholder{color:#56627a}
+textarea{min-height:74px;resize:vertical}
+
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn{
+  appearance:none;cursor:pointer;border:1px solid transparent;
+  background:linear-gradient(135deg,var(--cyan),#6ad7ff);
+  color:#05101a;font-weight:700;font-size:13.5px;
+  padding:11px 15px;border-radius:12px;flex:1;min-width:110px;
+  transition:transform .12s, filter .15s, box-shadow .15s;
+  box-shadow:0 8px 24px -14px rgba(46,230,255,.7);
+}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--txt);box-shadow:none}
+.btn.violet{background:linear-gradient(135deg,var(--violet),#c7b4ff);color:#120a25;box-shadow:none}
+.btn.lime{background:linear-gradient(135deg,var(--lime),#d2ff72);color:#0e1702;box-shadow:none}
+.btn.pink{background:linear-gradient(135deg,var(--pink),#ff9ac4);color:#250612;box-shadow:none}
+.btn.danger{background:rgba(255,107,122,.12);border-color:rgba(255,107,122,.45);color:var(--red);box-shadow:none}
+.btn.full{flex-basis:100%}
+.hint{margin:11px 0 0;font-size:11.5px;color:var(--mut);line-height:1.5}
+.hint code{color:var(--cyan);background:rgba(46,230,255,.07);border:1px solid rgba(46,230,255,.15);padding:1px 5px;border-radius:6px;font-size:11px;word-break:break-all}
+
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;
+  border:1px solid rgba(163,230,53,.3);background:rgba(163,230,53,.07);color:#d8f59a;
+  border-radius:999px;padding:5px 6px 5px 11px;
+}
+.pill button{
+  cursor:pointer;border:none;background:rgba(0,0,0,.35);color:#ffb3bb;border-radius:999px;
+  width:20px;height:20px;line-height:18px;font-size:13px;padding:0;
+}
+.pill.empty{border-color:var(--line);background:transparent;color:var(--mut);padding:5px 11px}
+
+/* API section */
+.api-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.api-row{
+  display:flex;gap:9px;align-items:center;border:1px solid var(--line);
+  background:var(--panel2);border-radius:11px;padding:8px 10px;cursor:pointer;
+  min-width:0;
+}
+.api-row:hover{border-color:var(--line2)}
+.api-row code{
+  font-size:11.5px;color:#bfe9ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  flex:1;min-width:0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.api-row span{font-size:10.5px;color:var(--mut);border:1px solid var(--line);padding:2px 6px;border-radius:999px;flex:none}
+.api-row em{font-size:11px;color:var(--cyan);font-style:normal;flex:none}
+
+/* LOG */
+.logcard{
+  margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;
+}
+.logcard .ch{cursor:default}
+.log{
+  max-height:330px;overflow:auto;border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:0;
+}
+.log::-webkit-scrollbar{width:8px}
+.log::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:8px}
+.le{
+  display:flex;gap:9px;align-items:flex-start;padding:8px 2px;border-bottom:1px dashed rgba(255,255,255,.05);
+  font-size:13px;line-height:1.45;
+}
+.le .lt{color:#5c6a85;font-size:11px;flex:none;font-variant-numeric:tabular-nums;padding-top:2px;width:58px}
+.le .lb{
+  flex:none;font-size:10px;letter-spacing:.4px;text-transform:uppercase;
+  padding:2px 6px;border-radius:6px;font-weight:700;
+}
+.le.cmd .lb{background:rgba(46,230,255,.14);color:var(--cyan)}
+.le.out .lb{background:rgba(163,230,53,.14);color:var(--lime)}
+.le.sys .lb{background:rgba(255,191,77,.14);color:var(--amber)}
+.le .lx{flex:1;min-width:0;word-break:break-word;color:#dbe7fb;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.le.err .lx{color:#ffb3bb}
+.log-empty{color:var(--mut);font-size:13px;padding:16px 2px}
+
+/* TOAST */
+#toast{
+  position:fixed;right:16px;bottom:18px;z-index:99;display:flex;flex-direction:column;gap:8px;
+  align-items:flex-end;pointer-events:none;max-width:calc(100vw - 32px);
+}
+.tt{
+  background:#0d1729;border:1px solid rgba(46,230,255,.35);color:#d9f6ff;
+  padding:10px 13px;border-radius:12px;font-size:13px;box-shadow:0 18px 40px -20px #000;
+  animation:tin .18s ease-out;
+  max-width:340px;word-break:break-word;
+}
+.tt.bad{border-color:rgba(255,107,122,.5);color:#ffc2c8}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:720px){
+  .wrap{padding:16px 12px 38px}
+  .brand h1{font-size:18px}
+  .brand p{font-size:12px}
+  .logo{width:44px;height:44px;border-radius:13px;font-size:20px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .btn{flex:1 1 130px;min-width:0}
+  .keybar{flex-wrap:wrap}
+  .keybar span{width:100%}
+  .status{width:100%}
+  .chip{font-size:11.5px;padding:6px 9px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo">V</div>
+      <div>
+        <h1>VIP <span>CONTROL DECK</span></h1>
+        <p>Điều khiển bot từ web / API ngoài — bấm nút là chạy, khỏi gõ lệnh trong game.</p>
+      </div>
+    </div>
+    <div class="status">
+      <div class="chip"><i class="dot" id="dot-chat"></i>Chat</div>
+      <div class="chip"><i class="dot" id="dot-online"></i>Online</div>
+      <div class="chip">UID <b id="st-uid">—</b></div>
+      <div class="chip">Region <b id="st-region">—</b></div>
+      <div class="chip">Clan <b id="st-clan">—</b></div>
+    </div>
+  </div>
+
+  <div class="keybar hidden" id="keybar">
+    <span>Web đang bật khóa</span>
+    <input id="key-input" placeholder="Nhập WEB_KEY để mở khóa..."/>
+    <button class="btn ghost" style="flex:none" onclick="saveKey()">Lưu</button>
+  </div>
+
+  <main class="grid">
+
+    <!-- TEAM -->
+    <section class="card c-cyan">
+      <div class="ch"><span class="cdot"></span><h2>Team 5 / 6</h2><span class="tag">/5 · /6</span></div>
+      <label>UID người chơi được mời (để trống = UID bot)</label>
+      <input id="team-uid" inputmode="numeric" placeholder="VD: 123456789"/>
+      <div class="btns">
+        <button class="btn" onclick="go('/5', {uid: val('team-uid')})">Tạo team 5</button>
+        <button class="btn violet" onclick="go('/6', {uid: val('team-uid')})">Tạo team 6</button>
+      </div>
+      <p class="hint">API: <code>/api/team?type=5&amp;uid=UID</code></p>
+    </section>
+
+    <!-- JOIN / EXIT -->
+    <section class="card c-lime">
+      <div class="ch"><span class="cdot"></span><h2>Vào / Rời team</h2><span class="tag">/join · /exit</span></div>
+      <label>Mã team (code)</label>
+      <input id="join-code" placeholder="VD: 1234567"/>
+      <div class="btns">
+        <button class="btn lime" onclick="goJoin()">Vào team</button>
+        <button class="btn ghost" onclick="go('/exit', {})">Rời team</button>
+      </div>
+      <p class="hint">API: <code>/api/join?code=CODE</code> · <code>/api/exit</code></p>
+    </section>
+
+    <!-- LAG -->
+    <section class="card c-amber">
+      <div class="ch"><span class="cdot"></span><h2>Lag</h2><span class="tag">/lag</span></div>
+      <label>Mã team muốn lag</label>
+      <input id="lag-code" placeholder="VD: 1234567"/>
+      <div class="btns">
+        <button class="btn" style="background:linear-gradient(135deg,var(--amber),#ffe08a);color:#241500" onclick="goLag()">Lag x30</button>
+      </div>
+      <p class="hint">API: <code>/api/lag?code=CODE</code></p>
+    </section>
+
+    <!-- GHOST -->
+    <section class="card c-violet">
+      <div class="ch"><span class="cdot"></span><h2>Ghost</h2><span class="tag">/ghost</span></div>
+      <label>Mã team</label>
+      <input id="ghost-code" placeholder="VD: 1234567"/>
+      <label>Tên hiển thị</label>
+      <input id="ghost-name" placeholder="VD: VIP"/>
+      <div class="btns">
+        <button class="btn violet" onclick="goGhost()">Ghost vào team</button>
+      </div>
+      <p class="hint">API: <code>/api/ghost?code=CODE&amp;name=TEN</code></p>
+    </section>
+
+    <!-- MSG -->
+    <section class="card c-pink">
+      <div class="ch"><span class="cdot"></span><h2>MSG vào team</h2><span class="tag">/msg</span></div>
+      <label>Mã team</label>
+      <input id="msg-code" placeholder="VD: 1234567"/>
+      <label>Nội dung gửi (x30 lần)</label>
+      <input id="msg-text" placeholder="VD: Hello team"/>
+      <div class="btns">
+        <button class="btn pink" onclick="goMsg()">Gửi MSG</button>
+      </div>
+      <p class="hint">API: <code>/api/msg?code=CODE&amp;text=NOIDUNG</code></p>
+    </section>
+
+    <!-- SPM -->
+    <section class="card c-cyan">
+      <div class="ch"><span class="cdot"></span><h2>Spam (SPM)</h2><span class="tag">/spm · /stp</span></div>
+      <label>UID mục tiêu</label>
+      <input id="spm-uid" inputmode="numeric" placeholder="VD: 123456789"/>
+      <div class="btns">
+        <button class="btn" onclick="goSpm()">Bật /spm</button>
+        <button class="btn danger" onclick="goStp()">Tắt /stp</button>
+      </div>
+      <div class="pills" id="spm-pills"></div>
+      <p class="hint">API: <code>/api/spm?uid=UID</code> · <code>/api/stp?uid=UID</code></p>
+    </section>
+
+    <!-- INFO / CHECK -->
+    <section class="card c-lime">
+      <div class="ch"><span class="cdot"></span><h2>Info &amp; Check</h2><span class="tag">/info · /check</span></div>
+      <label>UID cần xem</label>
+      <input id="look-uid" inputmode="numeric" placeholder="VD: 123456789"/>
+      <div class="btns">
+        <button class="btn lime" onclick="goLook('/info','look-uid')">/info</button>
+        <button class="btn ghost" onclick="goLook('/check','look-uid')">/check</button>
+      </div>
+      <p class="hint">API: <code>/api/info?uid=UID</code> · <code>/api/check?uid=UID</code></p>
+    </section>
+
+    <!-- BIO -->
+    <section class="card c-violet">
+      <div class="ch"><span class="cdot"></span><h2>Bio</h2><span class="tag">/bio · /changebio</span></div>
+      <label>UID</label>
+      <input id="bio-uid" inputmode="numeric" placeholder="UID người chơi"/>
+      <label>Mật khẩu (chỉ cần cho changebio)</label>
+      <input id="bio-pass" placeholder="pass"/>
+      <label>Bio</label>
+      <textarea id="bio-text" placeholder="Nội dung bio mới"></textarea>
+      <div class="btns">
+        <button class="btn violet" onclick="goBio()">Đổi bio</button>
+        <button class="btn ghost" onclick="goLook('/bio','bio-uid')">Xem /bio</button>
+      </div>
+      <p class="hint">API: <code>/api/changebio?uid=UID&amp;pass=PASS&amp;bio=BIO</code></p>
+    </section>
+
+    <!-- KHÁC -->
+    <section class="card c-amber">
+      <div class="ch"><span class="cdot"></span><h2>Khác</h2><span class="tag">/help · /admin</span></div>
+      <div class="btns" style="margin-top:4px">
+        <button class="btn ghost" onclick="go('/help', {})">/help</button>
+        <button class="btn ghost" onclick="go('/admin', {})">/admin</button>
+        <button class="btn ghost" onclick="goWelcome()">Welcome</button>
+      </div>
+      <label style="margin-top:14px">Gõ lệnh tay (giống trong game)</label>
+      <input id="raw-cmd" placeholder="VD: /lag 1234567"/>
+      <div class="btns">
+        <button class="btn" onclick="goRaw()">Chạy lệnh</button>
+      </div>
+    </section>
+
+    <!-- API -->
+    <section class="card c-cyan">
+      <div class="ch"><span class="cdot"></span><h2>API gọi từ ngoài</h2><span class="tag">GET / POST</span></div>
+      <p class="hint" style="margin-top:0">Base: <code id="api-base">—</code> — bấm từng dòng để copy link đầy đủ.</p>
+      <div class="api-list" id="api-list"></div>
+    </section>
+
+  </main>
+
+  <section class="logcard">
+    <div class="ch">
+      <span class="cdot" style="background:var(--lime);color:var(--lime)"></span>
+      <h2>Nhật ký</h2>
+      <span class="tag" id="log-count">0</span>
+      <button class="btn ghost" style="flex:none;padding:6px 11px;font-size:12px;margin-left:8px" onclick="clearLogView()">Xóa màn hình</button>
+    </div>
+    <div class="log" id="log">
+      <div class="log-empty">Chưa có gì — bấm một nút để bắt đầu 🚀</div>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const val = (id) => (($(id) && $(id).value) || '').trim();
+let KEY = localStorage.getItem('vip_key') || '';
+let lastId = 0;
+let logCount = 0;
+
+// nhận key từ URL (?key=...)
+(function(){
+  const u = new URL(location.href);
+  const k = u.searchParams.get('key');
+  if (k) { KEY = k; localStorage.setItem('vip_key', KEY); }
+})();
+
+function saveKey(){
+  KEY = ($('key-input').value || '').trim();
+  localStorage.setItem('vip_key', KEY);
+  $('keybar').classList.add('hidden');
+  toast('Đã lưu khóa', true);
+  refreshStatus();
+}
+
+function toast(msg, ok){
+  const el = document.createElement('div');
+  el.className = 'tt' + (ok ? '' : ' bad');
+  el.textContent = msg;
+  $('toast').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; }, 2200);
+  setTimeout(() => el.remove(), 2600);
+}
+
+async function api(path, body){
+  let url = path;
+  if (KEY) url += (url.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(KEY);
+  const opt = {cache: 'no-store'};
+  if (body) {
+    opt.method = 'POST';
+    opt.headers = {'Content-Type': 'application/json'};
+    opt.body = JSON.stringify(Object.assign({key: KEY}, body));
+  }
+  let res;
+  try { res = await fetch(url, opt); }
+  catch(e){ return {ok:false, error:'Không gọi được server'}; }
+  let data;
+  try { data = await res.json(); }
+  catch(e){ data = {ok:false, error:'HTTP ' + res.status}; }
+  if (res.status === 401) { $('keybar').classList.remove('hidden'); }
+  return data;
+}
+
+/* ---------- gửi lệnh ---------- */
+async function send(cmd, uid){
+  cmd = (cmd || '').trim();
+  if (!cmd) { toast('Chưa nhập đủ thông tin', false); return; }
+  const payload = {cmd: cmd, wait: 0};
+  const u = (uid || '').trim();
+  if (u) payload.uid = u;
+  const r = await api('/api/command', payload);
+  if (!r.ok) toast(r.error || 'Lỗi', false);
+  else toast('Đã chạy: ' + cmd, true);
+  setTimeout(refreshLogs, 250);
+  setTimeout(refreshLogs, 1200);
+}
+
+function go(base, opts){
+  const uid = opts && opts.uid ? opts.uid : '';
+  send(base, uid);
+}
+
+function goJoin(){
+  const code = val('join-code');
+  if (!code) { toast('Nhập mã team trước', false); return; }
+  send('/join ' + code);
+}
+
+function goLag(){
+  const code = val('lag-code');
+  if (!code) { toast('Nhập mã team trước', false); return; }
+  send('/lag ' + code);
+}
+
+function goGhost(){
+  const code = val('ghost-code'), name = val('ghost-name');
+  if (!code || !name) { toast('Nhập đủ mã team và tên', false); return; }
+  send('/ghost ' + code + ' ' + name);
+}
+
+function goMsg(){
+  const code = val('msg-code'), text = val('msg-text');
+  if (!code || !text) { toast('Nhập đủ mã team và nội dung', false); return; }
+  send('/msg ' + code + ' ' + text);
+}
+
+function goSpm(){
+  const uid = val('spm-uid');
+  if (!uid) { toast('Nhập UID trước', false); return; }
+  send('/spm ' + uid);
+  setTimeout(refreshStatus, 700);
+}
+
+function goStp(uid){
+  if (!uid) uid = val('spm-uid');
+  if (!uid) { toast('Nhập UID trước', false); return; }
+  send('/stp ' + uid);
+  setTimeout(refreshStatus, 700);
+}
+
+function goLook(cmd, inputId){
+  const uid = val(inputId);
+  if (!uid) { toast('Nhập UID trước', false); return; }
+  send(cmd + ' ' + uid);
+}
+
+function goBio(){
+  const uid = val('bio-uid'), pass = val('bio-pass'), bio = val('bio-text');
+  if (!uid || !pass || !bio) { toast('Nhập đủ UID, mật khẩu, bio', false); return; }
+  send('/changebio ' + uid + ' ' + pass + ' ' + bio);
+}
+
+function goRaw(){
+  const txt = val('raw-cmd');
+  if (!txt) { toast('Nhập lệnh trước', false); return; }
+  send(txt);
+}
+
+function goWelcome(){
+  api('/api/welcome', {}).then(r => {
+    if (!r.ok) toast(r.error || 'Lỗi', false); else toast('Đã gửi welcome', true);
+    setTimeout(refreshLogs, 300);
+  });
+}
+
+/* ---------- trạng thái ---------- */
+function setDot(id, on){
+  const el = $(id);
+  el.className = 'dot ' + (on ? 'on' : 'off');
+}
+
+async function refreshStatus(){
+  const s = await api('/api/status');
+  if (!s.ok) return;
+  if (s.key_required && !KEY) $('keybar').classList.remove('hidden');
+  else if (!s.key_required) $('keybar').classList.add('hidden');
+
+  $('st-uid').textContent = s.bot_uid || '—';
+  $('st-region').textContent = s.region || '—';
+  $('st-clan').textContent = s.clan_id || '—';
+  setDot('dot-chat', !!s.chat_connected);
+  setDot('dot-online', !!s.online_connected);
+
+  const pills = $('spm-pills');
+  pills.innerHTML = '';
+  const list = s.spm_active && s.spm_active.length ? s.spm_active : [];
+  if (!list.length) {
+    const e = document.createElement('span');
+    e.className = 'pill empty';
+    e.textContent = 'Chưa có spam nào chạy';
+    pills.appendChild(e);
+  } else {
+    list.forEach(uid => {
+      const p = document.createElement('span');
+      p.className = 'pill';
+      p.innerHTML = 'SPM ' + uid + ' <button title="Tắt">✕</button>';
+      p.querySelector('button').onclick = () => goStp(uid);
+      pills.appendChild(p);
+    });
+  }
+}
+
+/* ---------- nhật ký ---------- */
+function cleanText(t){
+  return String(t || '')
+    .replace(/\[[bBcC]\]/g, '')
+    .replace(/\[[0-9a-fA-F]{6}\]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function fmtTime(ts){
+  const d = new Date((ts || 0) * 1000);
+  const p = (n) => String(n).padStart(2, '0');
+  return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+
+function addLog(item){
+  const log = $('log');
+  const empty = log.querySelector('.log-empty');
+  if (empty) empty.remove();
+
+  const row = document.createElement('div');
+  const typ = item.type || 'sys';
+  row.className = 'le ' + (typ === 'out' ? 'out' : typ === 'cmd' ? 'cmd' : 'sys') + (item.ok === false ? ' err' : '');
+
+  const t = document.createElement('div'); t.className = 'lt'; t.textContent = fmtTime(item.t);
+  const b = document.createElement('div'); b.className = 'lb';
+  b.textContent = typ === 'out' ? 'BOT' : typ === 'cmd' ? 'CMD' : 'SYS';
+  const x = document.createElement('div'); x.className = 'lx';
+  let txt = cleanText(item.text);
+  if (item.error) txt += ' → ' + item.error;
+  x.textContent = txt;
+
+  row.appendChild(t); row.appendChild(b); row.appendChild(x);
+  log.appendChild(row);
+
+  while (log.children.length > 220) log.removeChild(log.firstChild);
+  log.scrollTop = log.scrollHeight;
+  logCount++;
+  $('log-count').textContent = logCount;
+}
+
+async function refreshLogs(){
+  const r = await api('/api/log?since=' + lastId);
+  if (!r || !r.ok) return;
+  (r.items || []).forEach(it => {
+    if (it.id > lastId) { addLog(it); lastId = it.id; }
+  });
+}
+
+function clearLogView(){
+  $('log').innerHTML = '<div class="log-empty">Đã xoá màn hình — bấm nút để chạy tiếp 🚀</div>';
+  logCount = 0;
+  $('log-count').textContent = '0';
+}
+
+/* ---------- API list ---------- */
+const API_ROWS = [
+  ['/api/status', 'GET', 'Trạng thái bot'],
+  ['/api/command?cmd=/lag%201234567', 'ANY', 'Chạy lệnh bất kỳ'],
+  ['/api/team?type=5&uid=UID', 'ANY', '/5 hoặc /6'],
+  ['/api/join?code=CODE', 'ANY', '/join'],
+  ['/api/exit', 'ANY', '/exit'],
+  ['/api/lag?code=CODE', 'ANY', '/lag'],
+  ['/api/ghost?code=CODE&name=TEN', 'ANY', '/ghost'],
+  ['/api/msg?code=CODE&text=NOIDUNG', 'ANY', '/msg'],
+  ['/api/spm?uid=UID', 'ANY', '/spm'],
+  ['/api/stp?uid=UID', 'ANY', '/stp'],
+  ['/api/info?uid=UID', 'ANY', '/info'],
+  ['/api/check?uid=UID', 'ANY', '/check'],
+  ['/api/bio?uid=UID', 'ANY', '/bio'],
+  ['/api/changebio?uid=UID&pass=PASS&bio=BIO', 'ANY', '/changebio'],
+  ['/api/help', 'ANY', '/help'],
+  ['/api/admin', 'ANY', '/admin'],
+];
+
+function renderApiList(){
+  const base = location.origin;
+  $('api-base').textContent = base;
+  const box = $('api-list');
+  box.innerHTML = '';
+  API_ROWS.forEach(([path, method, label]) => {
+    const row = document.createElement('div');
+    row.className = 'api-row';
+    const code = document.createElement('code');
+    code.textContent = path;
+    const em = document.createElement('em');
+    em.textContent = label;
+    const sp = document.createElement('span');
+    sp.textContent = method;
+    row.appendChild(code); row.appendChild(em); row.appendChild(sp);
+    row.title = 'Bấm để copy link gọi từ ngoài';
+    row.onclick = () => {
+      let full = base + path;
+      if (KEY) full += (full.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(KEY);
+      navigator.clipboard && navigator.clipboard.writeText(full);
+      toast('Đã copy: ' + full, true);
+    };
+    box.appendChild(row);
+  });
+}
+
+/* ---------- khởi động ---------- */
+renderApiList();
+refreshStatus();
+refreshLogs();
+setInterval(refreshStatus, 3000);
+setInterval(refreshLogs, 1500);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'raw-cmd') goRaw();
+});
+</script>
+</body>
+</html>
